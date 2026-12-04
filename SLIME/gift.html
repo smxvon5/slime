@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Choisis ton squishy offert — Slimeland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=202612010700" />
+  <style>
+    :root{--gift-bg:#fffaf6;--gift-ink:#29172f;--gift-pink:#e6007e;--gift-line:#f0e2e8;--gift-yellow:#ffe135}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--gift-bg);color:var(--gift-ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+    .gift-header{height:70px;background:#fff;border-bottom:1px solid var(--gift-line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1140px)/2),22px);position:sticky;top:0;z-index:10}
+    .gift-brand{font:700 28px Fredoka,sans-serif;color:var(--gift-pink);letter-spacing:-.03em}.gift-steps{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:700;color:#938695}.gift-step{padding:8px 12px;border-radius:20px;background:#f8f2f5}.gift-step.active{background:#ffe5f1;color:#b50062}.gift-back{font-size:12px;font-weight:700;color:var(--gift-ink)}
+    .gift-main{max-width:1140px;margin:0 auto;padding:34px 22px 110px}.gift-hero{position:relative;overflow:hidden;min-height:250px;border-radius:24px;padding:34px 40px;background:linear-gradient(112deg,#fff3dc 0%,#fff9f5 54%,#fceaf3 100%);display:grid;grid-template-columns:1fr;align-items:center;box-shadow:0 24px 60px -45px #5a284b}
+    .gift-hero::before,.gift-hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none}.gift-hero::before{width:230px;height:230px;right:18%;bottom:-165px;background:#fff7}.gift-hero::after{width:130px;height:130px;right:-46px;top:-50px;background:#e6007e15}
+    .gift-kicker{display:inline-flex;align-items:center;gap:7px;background:#fff;padding:7px 12px;border-radius:30px;color:#b50062;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.gift-main h1{max-width:600px;margin:16px 0 10px;font:700 clamp(38px,5vw,58px)/.98 Fredoka,sans-serif;letter-spacing:-.04em;color:var(--gift-ink)}.gift-main h1 em{color:var(--gift-pink);font-style:normal}.gift-lead{max-width:520px;margin:0;color:#594d5d;font-size:14px;line-height:1.7}.gift-promo-pill{display:inline-flex;margin-top:18px;padding:9px 14px;border:1px solid #fff;background:#fff9;border-radius:999px;font-size:11px;font-weight:800;gap:7px;align-items:center}
+    .gift-order{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--gift-line);border-radius:16px;padding:15px 18px;margin:20px 0 28px;box-shadow:0 10px 24px -24px #29172f}.gift-order-text{font-size:12px;color:#786c7b}.gift-order-text b{display:block;color:var(--gift-ink);font-size:13px;margin-bottom:2px}.gift-order-label{padding:7px 10px;border-radius:30px;background:#f0fae9;color:#438435;font-size:10px;font-weight:800;white-space:nowrap}
+    .gift-section-head{display:block;text-align:center;margin:0 0 14px}.gift-section-head h2{margin:0;font:600 30px/1.05 Fredoka,sans-serif;letter-spacing:-.03em}.gift-section-head p{margin:6px 0 0;color:#776b7a;font-size:12px}
+    
+    .gift-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.gift-card{position:relative;overflow:hidden;text-align:left;border:1px solid #f0e6ea;background:#fff;border-radius:18px;padding:9px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 8px 20px -20px #29172f}.gift-card:hover{transform:translateY(-3px);border-color:#edb3d0;box-shadow:0 16px 26px -22px #29172f}.gift-card[aria-pressed=true]{border:2px solid var(--gift-pink);padding:8px;box-shadow:0 0 0 4px #e6007e15,0 16px 26px -22px #29172f}.gift-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:12px;background:linear-gradient(145deg,#fff5e3,#fff0f8)}.gift-card-name{display:block;margin:10px 4px 2px;font:600 15px Fredoka,sans-serif;color:var(--gift-ink)}.gift-card-category{display:block;margin:0 4px 7px;color:#817584;font-size:10px}.gift-card-choose{display:block;margin:0 4px 4px;color:var(--gift-pink);font-size:10px;font-weight:800}.gift-card[aria-pressed=true] .gift-card-choose{color:#31814c}.gift-card.featured-choice img{animation:gift-choice-float 4s ease-in-out infinite}.gift-card[data-id="cheese-vaseline"] img{animation-delay:-1.3s}.gift-card[data-id="noodle-squishy"] img{animation-delay:-2.2s}.gift-card.featured-choice::after{content:'NOUVEAU';position:absolute;top:14px;left:14px;padding:5px 8px;border-radius:20px;background:#e6007e;color:#fff;font-size:8px;letter-spacing:.08em;font-weight:800}.gift-empty{grid-column:1/-1;padding:24px;background:#fff;border-radius:16px;color:#6b5b6d}
+    .gift-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 28px}.gift-featured-grid .gift-card{padding:12px;border-radius:22px}.gift-featured-grid .gift-card[aria-pressed=true]{padding:11px}.gift-featured-grid .gift-card img{aspect-ratio:1.15/1}.gift-featured-grid .gift-card-name{font-size:19px}.gift-featured-grid .gift-card-category{font-size:11px}.gift-others-head{margin:0 0 12px}.gift-others-head h3{margin:0;font:600 22px/1.1 Fraunces,Georgia,serif}.gift-others-head p{margin:4px 0 0;color:#776b7a;font-size:11px}
+    @keyframes gift-choice-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @media(prefers-reduced-motion:reduce){.gift-card.featured-choice img{animation:none}}
+    .gift-footer{position:fixed;inset:auto 0 0;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--gift-line);padding:12px 22px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:20}.gift-footer-inner{width:min(1096px,100%);display:flex;align-items:center;justify-content:space-between;gap:18px}.gift-choice{font-size:12px;color:#766a79}.gift-choice strong{color:var(--gift-ink)}.gift-continue{border:0;border-radius:999px;background:var(--gift-ink);color:#fff;padding:14px 22px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #29172f26;transition:transform .18s,background .18s}.gift-continue:hover:not(:disabled){background:var(--gift-pink);transform:translateY(-1px)}.gift-continue:disabled{opacity:.42;cursor:not-allowed}.gift-note{margin-top:19px;color:#8a7f8d;font-size:10px}.no-results{grid-column:1/-1;padding:24px;border:1px dashed #dccbd7;border-radius:16px;color:#776b7a;text-align:center}
+    @media(max-width:900px){.gift-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:640px){.gift-header{height:62px;padding:0 15px}.gift-brand{font-size:23px}.gift-steps{gap:4px;font-size:9px}.gift-step{padding:7px 8px}.gift-step:first-child{display:none}.gift-back{font-size:0}.gift-back::after{content:'← Retour';font-size:11px}.gift-main{padding:18px 14px 120px}.gift-hero{min-height:0;padding:24px 21px;border-radius:22px}.gift-main h1{font-size:40px}.gift-lead{font-size:12px}.gift-promo-pill{font-size:10px;margin-top:14px}.gift-order{align-items:flex-start;flex-direction:column;margin:15px 0 23px}.gift-section-head{align-items:flex-start;flex-direction:column;gap:5px}.gift-section-head h2{font-size:26px}.gift-featured-grid{gap:7px;margin:6px 0 22px}.gift-featured-grid .gift-card{padding:5px;border-radius:13px}.gift-featured-grid .gift-card[aria-pressed=true]{padding:4px}.gift-featured-grid .gift-card img{aspect-ratio:1/1;border-radius:9px}.gift-featured-grid .gift-card-name{font-size:12px;line-height:1.2;margin:7px 2px 3px}.gift-featured-grid .gift-card-category{font-size:9px;margin:0 2px 5px}.gift-featured-grid .gift-card-choose{font-size:9px;margin:0 2px 4px}.gift-featured-grid .gift-card.featured-choice::after{top:9px;left:9px;padding:4px 6px;font-size:7px}.gift-others-head h3{font-size:19px}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gift-card{padding:7px;border-radius:15px}.gift-card[aria-pressed=true]{padding:6px}.gift-card-name{font-size:14px}.gift-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.gift-footer-inner{align-items:stretch;flex-direction:column;gap:6px}.gift-choice{min-height:17px;font-size:10px}.gift-continue{width:100%;padding:13px}.gift-note{line-height:1.5}}
+    .gift-card{text-align:center}.gift-card-name,.gift-card-category,.gift-card-choose{width:100%;text-align:center}.gift-others-head{text-align:center}
+    @media(max-width:640px){.gift-section-head{text-align:center;align-items:center}.gift-featured-grid .gift-card-name{font-size:11px;overflow-wrap:anywhere}.gift-featured-grid .gift-card-choose{font-size:8px;line-height:1.2}.gift-grid .gift-card-name{font-size:13px}.gift-featured-grid .gift-card img{background:linear-gradient(145deg,#fff8eb,#fff2f8)}}
+    @media(max-width:380px){.gift-main{padding-inline:10px}.gift-header{padding:0 10px}.gift-brand{font-size:21px}.gift-steps{font-size:8px}.gift-featured-grid{gap:5px}.gift-featured-grid .gift-card{padding:4px}.gift-featured-grid .gift-card-name{font-size:10px}.gift-featured-grid .gift-card-choose{font-size:7px}}
+    .gift-hero{min-height:0;padding:22px 26px;text-align:center}.gift-hero-copy{position:relative;z-index:1}.gift-main h1{max-width:none;margin:11px auto 8px;font-size:clamp(34px,4.2vw,48px);line-height:1}.gift-lead{margin:0 auto;max-width:480px}.gift-promo-pill{margin-top:12px}
+    @media(max-width:640px){.gift-hero{padding:18px 16px}.gift-main h1{font-size:34px}.gift-lead{font-size:11px;line-height:1.55}.gift-promo-pill{margin-top:10px;padding:7px 11px;font-size:9px}}
+  </style>
+</head>
+<body>
+  <header class="gift-header">
+    <a class="gift-brand" href="index.html">Slimeland</a>
+    <div class="gift-steps" aria-label="Étapes de commande"><span class="gift-step">1 · Panier</span><span class="gift-step active">2 · Ton cadeau</span><span class="gift-step">3 · Livraison</span></div>
+    <a class="gift-back" href="javascript:history.back()">Retour</a>
+  </header>
+  <main class="gift-main">
+    <section class="gift-hero">
+      <div class="gift-hero-copy">
+        <span class="gift-kicker">✦ Un petit cadeau pour toi</span>
+        <h1>Un achat.<br/><em>Un squishy offert.</em></h1>
+        <p class="gift-lead">Choisis le squishy qui accompagnera ta commande. Il sera ajouté gratuitement et affiché dans ton récapitulatif avant le paiement.</p>
+        <span class="gift-promo-pill">🎁 1 produit acheté <b>+</b> 1 squishy offert</span>
+      </div>
+      
+    </section>
+    <div class="gift-order"><div class="gift-order-text" id="giftOrder"></div><span class="gift-order-label">CADEAU · 0,00 €</span></div>
+    <section aria-labelledby="gift-options-title">
+      <div class="gift-section-head"><h2 id="gift-options-title">À toi de choisir ✨</h2><p>Un seul cadeau par commande éligible.</p></div>
+      <div class="gift-featured-grid" id="giftFeaturedGrid" aria-label="Les trois nouveautés en vedette"></div>
+      <div class="gift-others-head"><h3>Les autres squishies</h3><p>Tous les autres cadeaux disponibles</p></div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </section>
+    <p class="gift-note">Le cadeau choisi sera transmis avec les informations de commande. Les kits Slime Mart ne peuvent pas être sélectionnés comme cadeau.</p>
+  </main>
+  <div class="gift-footer"><div class="gift-footer-inner"><span class="gift-choice" id="giftChoice" aria-live="polite">Choisis un squishy pour continuer.</span><button class="gift-continue" id="giftContinue" disabled>Continuer vers la livraison →</button></div></div>
+  <script src="js/consent.js"></script>
+  <script src="js/data.js?v=202612010901"></script>
+  <script>
+    (() => {
+      const GIFT_IDS=["batons-perles", "beurre-jelly", "beurre-mochi", "beurre-rose", "beurre-sale-jaune", "beurre-sale-rose", "bocal-fruits-gelee", "boule-choco-caramel", "boule-mouchetee", "boule-ocean-perles", "boule-perles", "boule-rose-douce", "boules-paillettes", "bretzel-choco", "cheese-vaseline", "citrouille-doree", "citrouille-jelly", "cube-fromage", "donut-fleuri", "donut-menthe", "donuts-pastel", "fiole-potion", "fruits-billes", "glacons-squishy", "guimauve-marbree", "lait-chiboki", "lingot-or", "mangue-squishy", "mochi-coeur-colore", "noodle-squishy", "oursons-gummy", "pasteque-juicy", "petit-fantome", "pochette-galaxie", "pochettes-gel", "pomme-araignee", "pomme-verte", "porte-cles-perles", "pot-miel-chiboki", "raisin-perles", "savons-squishy", "tablette-choco", "tube-paillettes-halloween", "tubes-gel", "vaseline-butter"];
+      const FEATURED_IDS=['vaseline-butter','cheese-vaseline','noodle-squishy'];
+      const query=new URLSearchParams(location.search);
+      const productId=query.get('produit');
+      const direct=PRODUCTS.find(p=>p.id===productId);
+      let cart=[];
+      try{cart=JSON.parse(localStorage.getItem('squishland:cart')||'[]').filter(i=>i&&PRODUCTS.some(p=>p.id===i.id));}catch(e){}
+      const purchased=direct||PRODUCTS.find(p=>cart.some(i=>i.id===p.id));
+      const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const picture=p=>p.image||`images/${p.id}.jpg`;
+      const order=document.getElementById('giftOrder');
+      if(purchased){order.innerHTML=`<b>Ton article</b>${esc(purchased.name)} · ${purchased.price.toFixed(2).replace('.',',')} €`}
+      else if(cart.length){order.innerHTML=`<b>Ton article</b>${cart.map(i=>esc(PRODUCTS.find(p=>p.id===i.id).name)).join(', ')}`}
+      else{order.innerHTML='<b>Ton achat</b>Le cadeau sera vérifié avec ton panier à l’étape suivante.'}
+      const featuredSet=new Set(FEATURED_IDS);
+      const seenIds=new Set(),seenNames=new Set();
+      const gifts=GIFT_IDS.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>{
+        if(!p||p.standalone||(purchased&&p.id===purchased.id))return false;
+        const name=p.name.trim().toLocaleLowerCase('fr');
+        if(seenIds.has(p.id)||seenNames.has(name))return false;
+        seenIds.add(p.id);seenNames.add(name);return true;
+      });
+      const featuredGifts=gifts.filter(p=>featuredSet.has(p.id));
+      const otherGifts=gifts.filter(p=>!featuredSet.has(p.id));
+      const featuredGrid=document.getElementById('giftFeaturedGrid'),grid=document.getElementById('giftGrid');
+      let chosen=null;
+      function render(){
+        const card=p=>`<button class="gift-card ${featuredSet.has(p.id)?'featured-choice':''}" type="button" data-id="${esc(p.id)}" aria-pressed="${chosen===p.id}"><img src="${esc(picture(p))}" alt="${esc(p.name)}" loading="lazy"><span class="gift-card-name">${esc(p.name)}</span><span class="gift-card-category">${esc(CATEGORIES[p.cat]||'Squishy')}</span><span class="gift-card-choose">${chosen===p.id?'✓ Cadeau choisi':'Choisir ce cadeau'}</span></button>`;
+        featuredGrid.innerHTML=featuredGifts.map(card).join('');
+        grid.innerHTML=otherGifts.length?otherGifts.map(card).join(''):'<div class="no-results">Aucun autre squishy disponible.</div>';
+      }
+      function selectGift(id){if(!gifts.some(p=>p.id===id))return;chosen=id;render();const item=PRODUCTS.find(p=>p.id===chosen);document.getElementById('giftChoice').innerHTML=`Cadeau choisi : <strong>${esc(item.name)}</strong>`;document.getElementById('giftContinue').disabled=false;}
+      render();
+      document.querySelector('.gift-main').addEventListener('click',e=>{const b=e.target.closest('.gift-card[data-id]');if(b)selectGift(b.dataset.id);});
+      document.getElementById('giftContinue').addEventListener('click',()=>{if(!chosen)return;const next=new URLSearchParams();if(productId)next.set('produit',productId);next.set('cadeau',chosen);location.href='shipping.html?'+next.toString();});
+    })();
+  </script>
+</body>
+</html>
